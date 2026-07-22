@@ -1,0 +1,49 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+// HttpParams takes key-value pairs and efficiently converts them 
+// into the correctly formatted and encoded URL query parameters.
+import { HttpClient, HttpParams } from '@angular/common/http';
+//import { environment} from '/../../environments/environment';
+//import {City} from './cities';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+
+@Component({
+  selector: 'app-cities',
+  templateUrl: './cities.component.html',
+  styleUrl: './cities.component.scss'
+})
+
+export class CitiesComponent implements OnInit {
+  
+  public displayedColumns: string[] = ["id", "name", "lat", "lon"];
+  private url: string = "api/cities";
+
+  public cities: MatTableDataSource<City> = new MatTableDataSource<City>([]);
+
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+
+  constructor (private http: HttpClient) {
+
+  }
+
+  ngOnInit() {
+
+    this.http.get<City[]>(this.url).subscribe(result => {
+
+      // 1. Load the raw data (the entire array of cities) into the MatTableDataSource engine.
+      this.cities.data = result;
+
+      // 2. Connect the Paginator UI control instance (the one with next previous buttons) (obtained via @ViewChild) 
+      // to the data source, enabling the data source to paginate the data
+      // and listen for page change events from the user.
+      this.cities.paginator = this.paginator;
+
+    }, (error => {
+
+      console.warn(error);
+
+    }));
+
+  }
+
+}

@@ -1,0 +1,52 @@
+<div class="country-edit">
+    <h1>{{title}}</h1>
+    <p *ngIf="!country && this.id"><em>Loading...</em></p>
+
+    <!-- ngSubmit: "Output" or "Event" belongs to the formGroup directive, 
+    is used over submit(native DOM way) as it allows you to submit changes 
+    without eloading the page"-->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <!-- Dupe field error -->
+        <p>
+            <mat-error *ngIf="form.invalid && form.hasError('isDupeField')">
+                <strong>ERROR</strong>:
+                A country with the same <i>name</i>, <i>ISO</i>, and <i>ISO2</i> already exists!
+            </mat-error>
+        </p>
+
+        <!--Name -->
+        <mat-form-field>
+            <mat-label>Name: </mat-label>
+            <input matInput formControlName="name" required placeholder="Type a name">
+            <mat-error *ngFor="let error of getErrors(form.get('name')!, 'Country name')">{{error}}</mat-error>
+        </mat-form-field>
+        
+        <!-- ISO2 -->
+        <mat-form-field>
+            <mat-label>ISO2</mat-label>
+            <input matInput formControlName="iso2" required placeholder="Insert ISO2">
+            <mat-error *ngFor="let error of getErrors(form.get('iso2')!, 'ISO 3166-1 ALPHA 2 country code', {'pattern': 'must contain two alpha characters!'})">{{error}}</mat-error>
+        </mat-form-field>
+
+        <!-- ISO3 -->
+        <mat-form-field>
+            <mat-label>ISO3</mat-label>
+            <input matInput formControlName="iso3" required placeholder="Insert ISO3">
+        <!--   <mat-error *ngIf="this.form.controls['iso3'].errors?.['required']">
+                IS03 is required
+            </mat-error>
+            <mat-error *ngIf="this.form.controls['iso3'].errors?.['pattern']">
+                ISO 3166-1 ALPHA-3 Country code requires 3 letters
+            </mat-error>
+            <mat-error *ngIf="this.form.controls['iso3'].errors?.['isDupeField']">
+                This code already exists. Please choose another
+            </mat-error>
+        -->
+            <mat-error *ngFor="let error of getErrors(form.get('iso3')!, 'ISO 3166-1 ALPHA 3 country code', {'pattern': 'must contain 3 alpha characters!'})">{{error}}</mat-error>
+        </mat-form-field>
+        <button mat-flat-button color="primary" [disabled]="form.invalid" type="submit">{{this.id ? "Save": "Create"}}</button>
+        <button mat-flat-button color="secondary" [routerLink]="['/country-data']">Cancel</button>
+    </form>
+</div>
+  

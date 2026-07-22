@@ -1,0 +1,55 @@
+{
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ng serve",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "npm: start",
+      "url": "http://localhost:4200/"
+    },
+    {
+      "name": "ng test",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "npm: test",
+      "url": "http://localhost:9876/debug.html"
+    },
+    {
+      "name": ".NET Launch Web App",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      // Tells VS Code to look into your exact API project folder for the compiled DLL
+      "program": "${workspaceFolder}/../WorldCitiesAPI/bin/Debug/net9.0/WorldCitiesAPI.dll",
+      "args": [],
+      // Tells VS Code to execute the application from inside your backend folder
+      "cwd": "${workspaceFolder}/../WorldCitiesAPI", 
+      "stopAtEntry": false,
+      "launchSettingsProfile": "https",
+      "serverReadyAction": {
+        "action": "openExternally",
+        "killOnServerStop": true,
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "sourceFileMap": {
+        "/Views": "${workspaceFolder}/WorldCitiesAPI/Views"
+      }
+    }
+  ], 
+  // All 2 configurations are now safely bundled inside this single array
+  "compounds": [
+    {
+      "stopAll":true,
+      "name": "Run Full Stack (Angular + .NET)",
+      "configurations": [
+        "ng serve",
+        ".NET Launch Web App"
+      ]
+    }
+  ]
+}
