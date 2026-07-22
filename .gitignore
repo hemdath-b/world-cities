@@ -1,0 +1,11 @@
+# .NET Build Output
+**/bin/
+**/obj/
+
+# OS Clutter
+.DS_Store
+**/.DS_Store
+
+#User/IDE files
+*.user
+*.suo
