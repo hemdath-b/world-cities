@@ -49,7 +49,7 @@ export class CountryService extends BaseService<Country> {
   }
 
   post(item: Country): Observable<Country> {
-    const url = "api/Countries" + item.id;
+    const url = "api/Countries"
     return this.http.post<Country>(url, item);
   }
 

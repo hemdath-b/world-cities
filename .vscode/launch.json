@@ -1,0 +1,45 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch Chrome (Angular)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:4200",
+            "webRoot": "${workspaceFolder}/WorldCities/src",
+            "preLaunchTask": "npm: start (WorldCities)"
+        },
+        {
+            "name": "Launch .NET Web API",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/WorldCitiesAPI/bin/Debug/net9.0/WorldCitiesAPI.dll",
+            "stopAtEntry": false,
+            // Specifiy the launchsettings files for port configuration to use
+            "launchSettingsFilePath": "${workspaceFolder}/WorldCitiesAPI/Properties/launchSettings.json",
+            // Specifiy the launch profile to use from the launchsettings file
+            "args": [
+                "--launch-profile", "https"
+            ],
+            //Ensures that the debug runs this in dev mode
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            },
+            "serverReadyAction": {
+                "action": "openIntegratedBrowser",
+                "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+                "uriFormat": "%s/scalar/v1"
+            }
+        }
+    ],
+    "compounds": [
+        {
+            "name": ".NET + Angular (Full Stack)",
+            "configurations": ["Launch .NET Web API", "Launch Chrome (Angular)"]
+        }
+    ]
+}

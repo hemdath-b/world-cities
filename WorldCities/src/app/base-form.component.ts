@@ -22,6 +22,8 @@ export abstract class BaseFormComponent {
   ): string[] {
 
     let errors: string[] = [];
+    // Iterate over all active validation error keys on the control (defaulting to {} if null)
+    // and build a readable error message for each key, preferring customMessages over default text.
     Object.keys(control.errors || {}).forEach((key) => {
       switch (key) {
         case 'required':
@@ -35,6 +37,9 @@ export abstract class BaseFormComponent {
           break;
         case 'isDupeCity':
           errors.push(`${displayName} ${customMessages?.[key] ?? "already exists with that country!"}`);
+          break;
+        case 'passwordMismatch':
+          errors.push(`${displayName} ${customMessages?.[key] ?? "doesn't match!"}`);
           break;
         default:
           errors.push(`${displayName} is invalid!`);

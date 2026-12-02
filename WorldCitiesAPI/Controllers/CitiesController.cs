@@ -1,11 +1,8 @@
-using System.Collections.Concurrent;
-using System.Runtime.Versioning;
-using System.Security.AccessControl;
-using System.Security.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WorldCitiesAPI.Data;
 using WorldCitiesAPI.Data.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace WorldCitiesAPI.Controllers
 {
@@ -81,7 +78,7 @@ namespace WorldCitiesAPI.Controllers
 
         // Put City(id, city) - PUT /api/Cities/{id}
         // Allowing us to modify an existing City
-
+        [Authorize(Roles = "RegisteredUser")]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutCity(int id, City city)
         {
@@ -117,6 +114,7 @@ namespace WorldCitiesAPI.Controllers
 
         // PostCity(city) - POST /api/Cities
         // Allows us to add a new City
+        [Authorize(Roles = "RegisteredUser")]
         [HttpPost]
         public async Task<ActionResult<City>> PostCity(City city)
         {
@@ -140,6 +138,7 @@ namespace WorldCitiesAPI.Controllers
 
         // DeleteCity(id) - DELETE /api/Cities/{id}
         // Allows us to delete an existing City
+        [Authorize(Roles = "Administrator")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteCity(int id)
         {

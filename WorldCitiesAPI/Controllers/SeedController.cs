@@ -4,23 +4,29 @@ using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
 using WorldCitiesAPI.Data;
 using WorldCitiesAPI.Data.Models;
-
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authorization;
 
 namespace WorldCitiesAPI.Controllers
 {
     [Route("api/[controller]/[action]")]
     [ApiController]
-
+    [Authorize(Roles = "Administrator")]
     public class SeedController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
+        private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly UserManager<ApplicationUser> _userManager;
         private readonly IWebHostEnvironment _env;
+        private readonly IConfiguration _configuration;
 
-        public SeedController(ApplicationDbContext context, IWebHostEnvironment env)
+        public SeedController(ApplicationDbContext context, RoleManager<IdentityRole> roleManager, UserManager<ApplicationUser> userManager, IWebHostEnvironment env, IConfiguration configuration)
         {
             _context = context;
+            _roleManager = roleManager;
+            _userManager = userManager;
             _env = env;
-
+            _configuration = configuration;
         }
 
         [HttpGet]
@@ -114,7 +120,7 @@ namespace WorldCitiesAPI.Controllers
                 if (cities.ContainsKey((Name: name, Lat: lat, Lon: lon, CountryId: countryId)))
                     continue;
 
-                // createa the City entity and fill it with xlsx data
+                // create a the City entity and fill it with xlsx data
                 var city = new City
                 {
                     Name = name,
@@ -138,5 +144,99 @@ namespace WorldCitiesAPI.Controllers
             return new JsonResult(new { Cities = numberOfCitiesAdded, Countries = numberOfCountriesAdded });
 
         }
+
+        [AllowAnonymous] // Overrides [Authorize] set at the class level specifically for this endpoint
+        [HttpGet]
+        public async Task<ActionResult> CreateDefaultUsers()
+        {
+            // prevents non-development environments from running this method
+            if (!_env.IsDevelopment())
+                throw new SecurityException("Not allowed");
+
+            // New edempotency check. Only run if the database is empty
+            if (await _context.Users.AnyAsync())
+                return new JsonResult(new { message = "Database already contains users... Seeding skipped!" });
+
+            // Set up the default role names
+            string role_RegisteredUser = "RegisteredUser";
+            string role_Administrator = "Administrator";
+
+            // Create the default roles (if they don't exist yet)
+            if (!await _roleManager.RoleExistsAsync(role_RegisteredUser))
+                await _roleManager.CreateAsync(new IdentityRole(role_RegisteredUser));
+        
+            if (!await _roleManager.RoleExistsAsync(role_Administrator))
+                await _roleManager.CreateAsync(new IdentityRole(role_Administrator));
+
+            // Create a list to track the newly added users
+            var addedUserList = new List<ApplicationUser>();
+            
+            // Check if the main user already exists
+            var email_Admin = "admin@email.com";
+
+            if (await _userManager.FindByNameAsync(email_Admin) == null)
+            {
+                //Create a new ApplicationUser account for the admin user
+                var user_Admin = new ApplicationUser()
+                {
+                    SecurityStamp = Guid.NewGuid().ToString(),
+                    UserName = email_Admin,
+                    Email = email_Admin
+                };
+
+                // Insert the admin user into the database
+                await _userManager.CreateAsync(user_Admin, _configuration["DefaultPasswords:Administrator"]!);
+
+                // Assign the "Registereduser" and "Administrator roles
+                await _userManager.AddToRoleAsync(user_Admin, role_RegisteredUser);
+                await _userManager.AddToRoleAsync(user_Admin, role_Administrator);
+
+                // Confirm the email and remove lockout
+                user_Admin.EmailConfirmed = true;
+                user_Admin.LockoutEnabled = false;
+
+                // Add the admin to the added users list
+
+                addedUserList.Add(user_Admin);
+            }
+
+            // Check if the standard user already exists
+            var email_User = "user@email.com";
+
+            if (await _userManager.FindByNameAsync(email_User) == null)
+            {
+                // Create a standard Application user account
+                var user_User = new ApplicationUser()
+                {
+                    SecurityStamp = Guid.NewGuid().ToString(),
+                    UserName = email_User,
+                    Email = email_User
+                };
+
+                // Insert the standard user in to the database
+                await _userManager.CreateAsync(user_User, _configuration["DefaultPasswords:RegisteredUser"]!);
+
+                // Assign the "RegisteredUser" role
+                await _userManager.AddToRoleAsync(user_User, role_RegisteredUser);
+
+                // Confirm the email and remove lockout
+                user_User.EmailConfirmed = true;
+                user_User.LockoutEnabled = false;
+
+                // Add the standard user to the added users list
+                addedUserList.Add(user_User);
+
+            }
+
+            // If we added at least one user, persist the changes into the database
+            if (addedUserList.Count > 0)
+                await _context.SaveChangesAsync();
+
+            return new JsonResult( new
+            {
+                addedUserList.Count,
+                Users = addedUserList
+            });
+        }  
     }
 }

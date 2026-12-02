@@ -1,0 +1,44 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/WorldCitiesAPI/WorldCitiesAPI.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "npm: start (WorldCities)",
+      "type": "npm",
+      "script": "start",
+      "path": "WorldCities",
+      "isBackground": true,
+      // Problem matcher: reads terminal output from a background task (like tsc or ng serve), detect errors or warnings, and populate them directly into VS Code’s Problems Panel
+      "problemMatcher": {
+        "owner": "typescript",
+        "source": "ts",
+        "applyTo": "closedDocuments",
+        "fileLocation": ["relative", "${workspaceFolder}/WorldCities"],
+        "pattern": {
+          "regexp": "^([^\\s].*)\\((\\d+|\\d+,\\d+)\\):\\s+(error|warning|info)\\s+(TS\\d+)\\s*:\\s*(.*)$",
+          "file": 1,
+          "location": 2,
+          "severity": 3,
+          "code": 4,
+          "message": 5
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*(Compiling|Building|bundle generation).*",
+          "endsPattern": "^.*(Compiled successfully|Angular Live Development Server is listening|Application bundle generation complete|Local:\\s+http).*$"
+        }
+      }
+    }
+  ]
+}

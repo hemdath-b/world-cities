@@ -2,9 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using WorldCitiesAPI.Data.Models;
 using WorldCitiesAPI.Data;
-using System.Diagnostics;
-using System.Data.Common;
-using System.Reflection.Metadata.Ecma335;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace WorldCitiesAPI.Controllers
 {
@@ -65,6 +64,7 @@ namespace WorldCitiesAPI.Controllers
         }
         // HTTP Put api/countries/{id}
         // Allowing us to modify an existing country
+        [Authorize(Roles = "RegisteredUser")]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutCountry(int id, Country country)
         {
@@ -101,8 +101,8 @@ namespace WorldCitiesAPI.Controllers
 
         // HTTP  POST api/countries
         // Allows us to add a new country
+        [Authorize(Roles = "RegisteredUser")]
         [HttpPost]
-
         public async Task<ActionResult<Country>> PostCountry(Country country)
         {
             _context.Countries.Add(country);
@@ -134,6 +134,7 @@ namespace WorldCitiesAPI.Controllers
          }
 
         // HTTP DEL api/countries/{id}
+        [Authorize(Roles = "Adminisrator")]
         [HttpDelete("{id}")]
         public async Task<IActionResult>DeleteCountry(int id)
         {

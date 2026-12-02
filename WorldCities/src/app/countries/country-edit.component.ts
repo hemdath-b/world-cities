@@ -16,7 +16,7 @@ import { BaseFormComponent } from '../base-form.component';
   styleUrl: './country-edit.component.scss'
 })
 
-export class CountryEditComponent extends BaseFormComponent implements OnInit{
+export class CountryEditComponent extends BaseFormComponent implements OnInit {
 
 /* 
 //We remove this code because we implemented a BaseFormComponent superclass that will contain getErrors() 
@@ -95,9 +95,6 @@ export class CountryEditComponent extends BaseFormComponent implements OnInit{
 
     if (this.id) {
       // EDIT MODE
-
-      // Fetch the country from the server
-      let url = "api/Countries/" + this.id;
 
       this.countryService.get(this.id).subscribe({
         next: (result) => {

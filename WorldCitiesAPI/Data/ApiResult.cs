@@ -5,6 +5,8 @@ using System.Reflection;
 
 namespace WorldCitiesAPI.Data
 {
+
+    // Generic class that encapsulates the result of a paginated, sorted, and filtered query
     public class ApiResult<T>
     {
         /// <summary>
@@ -58,7 +60,7 @@ namespace WorldCitiesAPI.Data
             }
 
             var count = await source.CountAsync();
-
+ 
             // Implementation of sorting feature
             if (!string.IsNullOrEmpty(sortColumn) && IsValidProperty(sortColumn))
             {

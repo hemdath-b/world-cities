@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import {FormGroup, FormControl, Validators, AbstractControl, AsyncValidatorFn, FormBuilder} from "@angular/forms";
+import { Validators, AbstractControl, AsyncValidatorFn, FormBuilder} from "@angular/forms";
 import { City } from './city';
 import { Country } from '../countries/country';
 import { Observable, Subject } from 'rxjs';
