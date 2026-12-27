@@ -1,11 +1,13 @@
 <div class="register">
     <h1>Register page</h1>
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
-        <p>
-            <mat-error *ngIf="registerResult && !registerResult.success">
-                <strong> ERROR: </strong> {{ registerResult.message }}
+        <mat-form-field appearance="fill">
+            <mat-label>Username</mat-label>
+            <input matInput formControlName="username" type="text" placeholder="Insert username" />
+            <mat-error *ngFor="let error of getErrors(form.get('username')!, 'Username')">
+                {{ error }}
             </mat-error>
-        </p>
+        </mat-form-field>
 
         <mat-form-field appearance="fill">
             <mat-label>Email</mat-label>
@@ -18,7 +20,8 @@
         <mat-form-field appearance="fill">
             <mat-label>Password</mat-label>
             <input matInput formControlName="password" type="password" placeholder="Insert password" />
-            <mat-error *ngFor="let error of getErrors(form.get('password')!, 'Password')">
+            <mat-error
+                *ngFor="let error of getErrors(form.get('password')!, 'Password', {pattern: 'must contain at least 8 characters, including at least one uppercase letter, one lowercase letter, one number and one special character(@$!%*?&).'})">
                 {{ error }}
             </mat-error>
         </mat-form-field>
@@ -30,14 +33,17 @@
                 {{ error }}
             </mat-error>
             <ng-container *ngIf="form.hasError('passwordMismatch')">
-          <mat-error *ngFor="let error of getErrors(form, 'Confirm password')">
-                {{error}}
-            </mat-error>
+                <mat-error
+                    *ngFor="let error of getErrors(form, 'Confirm password', {passwordMismatch: 'must match the password entered above.'})">
+                    {{error}}
+                </mat-error>
             </ng-container>
         </mat-form-field>
-
+        <p class="error-message" *ngIf="registerResult && !registerResult.success">
+            <strong> ERROR: </strong> {{ registerResult.message }}
+        </p>
         <div>
-            <button mat-flat-button color="primary" type="submit">Register</button>
+            <button mat-flat-button color="primary" type="submit" [disabled]="!form.valid">Register</button>
             <button mat-flat-button color="secondary" [routerLink]="['/']">Cancel</button>
         </div>
     </form>

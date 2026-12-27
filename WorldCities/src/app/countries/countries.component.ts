@@ -7,6 +7,7 @@ import { MatSort } from '@angular/material/sort';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { CountryService } from './country.service';
+import { AuthService } from '../auth/auth.service';
 
 
 @Component({
@@ -38,10 +39,8 @@ export class CountriesComponent implements OnInit {
   @ViewChild(MatSort) sort!: MatSort; 
 
 
-  constructor(private countryService: CountryService) {
-    
-  
-  }
+  constructor(private countryService: CountryService, public authService: AuthService) 
+  {}
   
   filterTextChanged: Subject<string> = new Subject<string>();
 
@@ -55,6 +54,10 @@ export class CountriesComponent implements OnInit {
   onFilterTextChanged(filterText: string) {
     // This checks if we have already "subscribed" to this stream of text to prevent creating
     // a new subscription everytime a user types
+    /*
+    Subject keeps an internal list (.observers)i.e Observer<T> [] of every active subscriber currently listening to it. 
+    So .observers.length === 0 means "nobody is subscribed to this subject right now
+    */
     if (this.filterTextChanged.observers.length===0) {
       this.filterTextChanged.pipe(debounceTime(1000), distinctUntilChanged())
       .subscribe(query => {

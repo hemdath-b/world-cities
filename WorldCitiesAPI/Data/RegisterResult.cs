@@ -5,10 +5,10 @@ namespace WorldCitiesAPI.Data
         /// <summary>
         /// True if the registration attempt is successful, false otherwise
         /// </summary>
-        Boolean success {get; set;}
+        public Boolean Success {get; set;}
         /// <summary>
         /// Registration attempt result message
         /// </summary>
-        String message {get; set;} = null!;
+        public String Message {get; set;} = null!;
     }
 }

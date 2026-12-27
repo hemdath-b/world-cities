@@ -1,27 +1,25 @@
 <div class="login">
     <h1>Login page</h1>
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
-        <p>
-            <mat-error *ngIf="loginResult && !loginResult.success">
-                <strong> ERROR: </strong> {{ loginResult.message }}
-            </mat-error>
-        </p>
-
         <mat-form-field appearance="fill">
             <mat-label>Email</mat-label>
-            <input matInput formControlName="email" type="email" placeholder="Insert email"/>
+            <input matInput formControlName="email" type="email" placeholder="Insert email" />
             <mat-error *ngFor="let error of getErrors(form.get('email')!, 'Email')">
                 {{ error }}
             </mat-error>
         </mat-form-field>
 
-        <mat-form-field appearance="fill">   
+        <mat-form-field appearance="fill">
             <mat-label>Password</mat-label>
-            <input matInput formControlName="password" type="password" placeholder="Insert password"/>
+            <input matInput formControlName="password" type="password" placeholder="Insert password" />
             <mat-error *ngFor="let error of getErrors(form.get('password')!, 'Password')">
                 {{ error }}
             </mat-error>
         </mat-form-field>
+        <p class="error-message" *ngIf="loginResult && !loginResult.success">
+            <strong> ERROR: </strong> {{ loginResult.message }}
+        </p>
+        <p>Don't have an account? <a [routerLink]="['/register']">Register here</a></p>
 
         <div>
             <button mat-flat-button color="primary" type="submit">Submit</button>
@@ -29,4 +27,3 @@
         </div>
     </form>
 </div>
-    

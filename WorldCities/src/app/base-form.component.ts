@@ -18,7 +18,7 @@ export abstract class BaseFormComponent {
   getErrors(
     control: AbstractControl,
     displayName: string,
-    customMessages: {[key:string]: string} | null = null
+    customMessages: {[key:string]: string} | null = null,
   ): string[] {
 
     let errors: string[] = [];

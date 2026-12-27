@@ -6,6 +6,7 @@ import { CountriesComponent } from './countries/countries.component';
 import { CityEditComponent } from './cities/city-edit.component';
 import { CountryEditComponent } from './countries/country-edit.component';
 import { LoginComponent } from './auth/login.component';
+import {RegisterComponent} from './auth/register.component';
 import { AuthGuard } from './auth/auth.guard';
 
 
@@ -15,6 +16,7 @@ const routes: Routes = [
   {path: "city-data", component: CitiesComponent},
   {path: "country-data", component: CountriesComponent},
   {path: "login", component: LoginComponent},
+  {path: "register", component: RegisterComponent},
 /*
 /city/10 - id.value=10  Purpose=Edit (api/Cities/10)  Pre-filled via patchValue  
 /city - id.value=null  Purpose=Create Empty/Default values

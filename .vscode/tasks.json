@@ -8,6 +8,7 @@
       "args": [
         "build",
         "${workspaceFolder}/WorldCitiesAPI/WorldCitiesAPI.csproj",
+        "-p:EnableProjectDataOnBuild=false",
         "/property:GenerateFullPaths=true",
         "/consoleloggerparameters:NoSummary"
       ],
@@ -19,7 +20,6 @@
       "script": "start",
       "path": "WorldCities",
       "isBackground": true,
-      // Problem matcher: reads terminal output from a background task (like tsc or ng serve), detect errors or warnings, and populate them directly into VS Code’s Problems Panel
       "problemMatcher": {
         "owner": "typescript",
         "source": "ts",

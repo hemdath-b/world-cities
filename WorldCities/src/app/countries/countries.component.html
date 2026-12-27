@@ -3,7 +3,7 @@
 <ng-container *ngIf="countries!; else noCountriesTemplate">
     <p *ngIf="!countries">Loading ...</p>
 
-    <button mat-flat-button color="primary" class="btn-add" *ngIf="countries" [routerLink]="['/country']">Add new Country</button>
+    <button mat-flat-button color="primary" class="btn-add" *ngIf="authService.isAuthenticated()" [routerLink]="['/country']">Add new Country</button>
 
     <mat-form-field [hidden] = "!countries">
 

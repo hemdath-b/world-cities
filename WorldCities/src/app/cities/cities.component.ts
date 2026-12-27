@@ -10,6 +10,7 @@ import { MatSort } from '@angular/material/sort';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { CityService } from './city.service';
+import  {AuthService} from '../auth/auth.service';
 //import { ApiResult } from '../base.service';
 
 @Component({
@@ -41,7 +42,8 @@ export class CitiesComponent implements OnInit {
 
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor (private cityService: CityService) {
+  constructor (private cityService: CityService, public authService: AuthService)
+  {
 
   }
 

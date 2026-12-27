@@ -16,6 +16,7 @@ export class LoginComponent extends BaseFormComponent implements OnInit {
 
   title?: string;
   loginResult?: LoginResult;
+  returnUrl?:string; 
 
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -27,8 +28,10 @@ export class LoginComponent extends BaseFormComponent implements OnInit {
   ngOnInit(): void {
     this.form = new FormGroup( {
       email: new FormControl("", [ Validators.required, Validators.email ]),
-      password: new FormControl("", [ Validators.required, Validators.minLength(6) ])
-    });
+      password: new FormControl("", [ Validators.required, Validators.minLength(8) ])
+    })
+    
+    this.returnUrl = this.activatedRoute.snapshot.queryParams['returnUrl'] || "/";
   }
 
   onSubmit(): void {
@@ -41,7 +44,7 @@ export class LoginComponent extends BaseFormComponent implements OnInit {
         next: (result) => {
           this.loginResult = result;
           if (result.success) {
-            this.router.navigate(['/']);
+            this.router.navigateByUrl(this.returnUrl || '/');
           }
         },
         complete: () => {

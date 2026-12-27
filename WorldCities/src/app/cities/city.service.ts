@@ -58,6 +58,11 @@ export class CityService extends BaseService<City> {
         return this.http.post<City>(url, item);
     }
 
+    delete(id: number): Observable<City> {
+        let url = this.getUrl("api/Cities/" + id);
+        return this.http.delete<City>(url);
+    }
+
     getCountries(
         pageIndex: number,
         pageSize: number,

@@ -4,7 +4,7 @@
 <ng-container *ngIf="cities!; else noCitiesTemplate">
     <p *ngIf="!cities">Loading ....</p>
     
-    <button mat-flat-button color="primary" class="btn-add" *ngIf="cities" [routerLink]="['/city']">Add New City</button>
+    <button mat-flat-button color="primary" class="btn-add" *ngIf="authService.isAuthenticated()" [routerLink]="['/city']">Add New City</button>
 
     <mat-form-field [hidden] = "!cities">
         
@@ -83,4 +83,6 @@
     <p>Loading...</p>
 
 </ng-template>
+
+
 

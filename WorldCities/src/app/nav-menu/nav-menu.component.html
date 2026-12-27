@@ -8,6 +8,8 @@
  <a mat-flat-button color="accent" [routerLink]="['/city-data']">Fetch City Data!</a>
  <a mat-flat-button color="accent" [routerLink]="['/country-data']">Fetch Country Data!</a>
  <span class="separator"></span>
+ <a *ngIf="!isLoggedIn" mat-flat-button color="primary" [routerLink]="['/register']">Register</a>
+ <span class="button-space"></span>
  <a *ngIf="!isLoggedIn" mat-flat-button color="primary" [routerLink]="['/login']">Login</a>
  <a *ngIf="isLoggedIn" mat-flat-button color="primary" (click)="onLogout()">Logout</a>
 </mat-toolbar>

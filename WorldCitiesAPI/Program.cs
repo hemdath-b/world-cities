@@ -57,6 +57,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     options.Password.RequireUppercase = true; // Require at least one uppercase letter in the password
     options.Password.RequireNonAlphanumeric = true; // Require at least one non-alphanumeric character in the password
     options.Password.RequiredLength = 8; // Require a minimum password length of 8 characters
+    options.User.RequireUniqueEmail = true; // Require unique email addresses for users
 })
 /* Below links the Identity framework to Entity Framework Core, instructing it to store user profiles, hashed passwords, 
 and roles inside your SQL/database tables.

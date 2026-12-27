@@ -46,7 +46,40 @@
             <mat-error *ngFor="let error of getErrors(form.get('iso3')!, 'ISO 3166-1 ALPHA 3 country code', {'pattern': 'must contain 3 alpha characters!'})">{{error}}</mat-error>
         </mat-form-field>
         <button mat-flat-button color="primary" [disabled]="form.invalid" type="submit">{{this.id ? "Save": "Create"}}</button>
+        <button mat-flat-button color="warn" [disabled]="!authService.isAdmin()" (click)="delete()">Delete</button>
         <button mat-flat-button color="secondary" [routerLink]="['/country-data']">Cancel</button>
     </form>
+</div>
+
+<div *ngIf="authService.isAuthenticated() && authService.isAdmin()">
+   <!-- Form debug info panel -->
+   <div class="info">
+      <div class="info-header">Form Debug Info</div>
+      <div class="info-body">
+         <div class="info-label">
+            Form Value:
+         </div>
+         <div class="info-value">
+            {{ form.value | json }}
+         </div>
+         <hr />
+         <div class="info-label">
+            Form Status:
+         </div>
+         <div class="info-value">
+            {{ form.status | json }}
+         </div>
+      </div>
+   </div>
+
+   <!--Form activity log panel -->
+   <div class="info ">
+      <div class="info-header">Form Activity Log</div>
+      <div class="info-body">
+         <div class="info-value">
+            <span *ngIf="activityLog" [innerHTML]="activityLog"></span>
+         </div>
+      </div>
+   </div>
 </div>
   

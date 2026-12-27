@@ -36,7 +36,7 @@ namespace WorldCitiesAPI.Controllers
                     Message = "Invalid email or password.",
                 });
             }
-            
+
             var secToken = await _jwtHandler.GetTokenAsync(user);
             var jwt = new JwtSecurityTokenHandler().WriteToken(secToken);
             return Ok(new LoginResult()
@@ -44,6 +44,43 @@ namespace WorldCitiesAPI.Controllers
                 Success = true,
                 Message = "Login successful.",
                 Token = jwt
+            });
+        }
+
+        [HttpPost("Register")]
+        public async Task<IActionResult> Register(RegisterRequest registerRequest)
+        {
+
+            if (registerRequest.Password != registerRequest.ConfirmPassword)
+            {
+                return BadRequest(new RegisterResult()
+                {
+                    Success = false,
+                    Message = "Passwords do not match.",
+                });
+            }
+
+            var user = new ApplicationUser
+            {
+                UserName = registerRequest.Username,
+                Email = registerRequest.Email,
+            };
+
+            var result = await _userManager.CreateAsync(user, registerRequest.Password);
+            if (!result.Succeeded)
+            {
+                return BadRequest(new RegisterResult()
+                {
+                    Success = false,
+                    Message = result.Errors.FirstOrDefault()?.Description ?? "Registration failed."
+                });
+            }
+            await _userManager.AddToRoleAsync(user, "RegisteredUser");
+
+            return Ok(new RegisterResult()
+            {
+                Success = true,
+                Message = "Registration successful."
             });
         }
     }

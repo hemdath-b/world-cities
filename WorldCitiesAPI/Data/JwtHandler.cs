@@ -35,7 +35,7 @@ namespace WorldCitiesAPI.Data
 
         private SigningCredentials GetSigningCredentials()
         {
-            var key = Encoding.UTF8.GetBytes(_configuration["JWTSettings:SecretKey"]);
+            var key = Encoding.UTF8.GetBytes(_configuration["JWTSettings:SecretKey"]!);
             var secret = new SymmetricSecurityKey(key);
             return new SigningCredentials(secret, SecurityAlgorithms.HmacSha256);
         }
@@ -44,7 +44,8 @@ namespace WorldCitiesAPI.Data
         {
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.Name, user.Email)
+                new Claim(ClaimTypes.Name, user.Email!),
+                new Claim("username", user.UserName ?? user.Email!)
             };
 
             var roles = await _userManager.GetRolesAsync(user);

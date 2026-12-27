@@ -134,7 +134,7 @@ namespace WorldCitiesAPI.Controllers
          }
 
         // HTTP DEL api/countries/{id}
-        [Authorize(Roles = "Adminisrator")]
+        [Authorize(Roles = "Administrator")]
         [HttpDelete("{id}")]
         public async Task<IActionResult>DeleteCountry(int id)
         {

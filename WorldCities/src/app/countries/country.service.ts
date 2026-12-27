@@ -53,6 +53,11 @@ export class CountryService extends BaseService<Country> {
     return this.http.post<Country>(url, item);
   }
 
+  delete(id: number): Observable<Country> {
+    const url = "api/Countries/" + id;
+    return this.http.delete<Country>(url);
+  }
+
   isDupeField(countryId: number, fieldName: string, fieldValue: string):
   Observable<boolean>{
     let params = new HttpParams()

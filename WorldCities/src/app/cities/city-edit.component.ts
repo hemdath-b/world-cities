@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Validators, AbstractControl, AsyncValidatorFn, FormBuilder} from "@angular/forms";
+import { Validators, AbstractControl, AsyncValidatorFn, FormBuilder } from "@angular/forms";
 import { City } from './city';
 import { Country } from '../countries/country';
 import { Observable, Subject } from 'rxjs';
-import { map, take, takeUntil }from 'rxjs/operators';
+import { map, take, takeUntil } from 'rxjs/operators';
 import { BaseFormComponent } from '../base-form.component';
 import { CityService } from './city.service';
+import { AuthService } from '../auth/auth.service';
 
 @Component({
   selector: 'app-city-edit',
@@ -19,7 +20,7 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
 
   //Activity log for debugging purposes
   activityLog?: string = "";
-  
+
   // The view title
   title?: string;
 
@@ -42,13 +43,14 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
   constructor(
     private fb: FormBuilder, private activatedRoute: ActivatedRoute,
     private router: Router,
-    private cityService: CityService) {
+    private cityService: CityService,
+    public authService: AuthService) {
 
-      super();
-      
-    }
+    super();
 
-  
+  }
+
+
   ngOnInit() {
 
     // Add validators as arguments in your form model
@@ -61,15 +63,15 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
     }, null, this.isDupeCity());
     */
 
-    
+
     this.form = this.fb.group({
-      name: ['', {validators: [Validators.required], asyncValidators: [this.isDupeCity()]}],
-      lat: ['', {validators: [Validators.required, Validators.pattern(/^[-]?[0-9]+(\.[0-9]{1,4})?$/)]}],
-      lon: ['', {validators: [Validators.required, Validators.pattern(/^[-]?[0-9]+(\.[0-9]{1,4})?$/)]}],
-      countryId: ['', {validators: [Validators.required]}],
+      name: ['', { validators: [Validators.required], asyncValidators: [this.isDupeCity()] }],
+      lat: ['', { validators: [Validators.required, Validators.pattern(/^[-]?[0-9]+(\.[0-9]{1,4})?$/)] }],
+      lon: ['', { validators: [Validators.required, Validators.pattern(/^[-]?[0-9]+(\.[0-9]{1,4})?$/)] }],
+      countryId: ['', { validators: [Validators.required] }],
       countryName: ['']
     });
-    
+
     // Forces Angular to immediately recalculate its status and re-run 
     // all of its assigned validation rules—including the custom async isDupeCity() validator.
     this.form.get('countryId')?.valueChanges.subscribe(() => {
@@ -83,13 +85,13 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
       } else {
         this.log("Form values were updated by user");
       }
-    })
+    });
 
     // React to form.name control changes  
     this.form.get("name")!.valueChanges.pipe(takeUntil(this.destroySubject)).subscribe(() => {
       // form.dirty returns a bolean depending whether the user 
       // changed an input value in the form
-      if(!this.form.dirty) {
+      if (!this.form.dirty) {
         this.log("Name was uploaded with inital values");
       } else {
         this.log("Name was updated by user");
@@ -100,7 +102,7 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
 
   };
 
-  ngOnDestroy(){
+  ngOnDestroy() {
     // Emit a value with the takeUntil notifier
     this.destroySubject.next(true);
 
@@ -109,13 +111,13 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
   }
 
   log(str: string) {
-    
-    this.activityLog += "[" + new Date().toLocaleString() + "] " + str + "<br/>"; 
-  
+
+    this.activityLog += "[" + new Date().toLocaleString() + "] " + str + "<br/>";
+
   }
 
   isDupeCity(): AsyncValidatorFn {
-    return(control: AbstractControl): Observable<{[key: string]: any} | null> => {
+    return (control: AbstractControl): Observable<{ [key: string]: any } | null> => {
       /*
       var city = <City>{};
       city.id = (this.id) ? +this.id: 0;
@@ -126,8 +128,8 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
       city.countryId = +this.form.controls['countryId'].value;
       */
 
-      var city:City = {
-        id: (this.id) ? +this.id: 0,
+      var city: City = {
+        id: (this.id) ? +this.id : 0,
         name: this.form.controls['name'].value,
         //name: control.value, -> Because the validator is attached to both fields, when you picked Japan, the validator ran for the Country field. It took the value of that field (1) and assigned it to the name property of your city object.
         lat: +this.form.controls['lat'].value,
@@ -139,13 +141,13 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
       let url = 'api/Cities/IsDupeCity';
 
       return this.cityService.isDupeCity(city).pipe(map(result => {
-        return result ? {isDupeCity: true} : null;
+        return result ? { isDupeCity: true } : null;
       }), take(1))
     }
   }
 
   loadData() {
-    
+
     // load countries
     this.loadCountries();
 
@@ -161,7 +163,7 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
       this.cityService.get(this.id).subscribe({
         next: result => {
           this.city = result,
-          this.title = "Edit - " + this.city.name;
+            this.title = "Edit - " + this.city.name;
           //takes the city information from the backend and applies them in the form in their respective fields
           this.form.patchValue(this.city);
         },
@@ -172,7 +174,7 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
           console.log("The task has been completed successfully!");
         }
       })
-      
+
 
       /* Old code before CityService was implmemented
       const url = 'api/Cities/' + this.id;
@@ -194,17 +196,17 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
 
     })
     */
-  } else {
+    } else {
 
-    //ADD NEW MODE
-    this.title = "Create a new city";
-    
+      //ADD NEW MODE
+      this.title = "Create a new city";
+
+    }
+
   }
-    
-}
 
 
-  loadCountries(){
+  loadCountries() {
     //fetch all the countries from the server
     /* Old code before CityService was implemented
     let url = "api/Countries";
@@ -255,9 +257,24 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
       null
     ).pipe(map(x => x.data));
   }
-  
-    
 
+
+  delete() {
+    if (this.id) {
+      if (confirm("Are you sure you want to delete this city?")) {
+        this.cityService.delete(this.id).subscribe({
+          next: result => {
+            console.log("City " + this.id + " has been successfully deleted.");
+            this.router.navigate(['/city-data']);
+          },
+          error: error => {
+            console.error(error);
+          }
+        })
+      }
+    }
+  }
+  
   onSubmit() {
     let city = (this.city) ? this.city : <City>{};
     if (city) {
@@ -270,7 +287,7 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
       if (this.id) {
         //EDIT MODE
 
-      
+
         this.cityService.put(city).subscribe({
           next: (result) => {
 
@@ -287,7 +304,7 @@ export class CityEditComponent extends BaseFormComponent implements OnInit {
           },
           complete: () => {
 
-              console.log("The update task has been completed successfully!");
+            console.log("The update task has been completed successfully!");
 
           }
 
